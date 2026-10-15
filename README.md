@@ -57,17 +57,17 @@ In both runs the system classified documents **it had generated itself** as prim
 ## Architecture
 
 ```mermaid
-flowchart LR
-    K[Kaggle: Hugging Face Hub<br/>adoption data, Apache 2.0] -->|profile, month-end filter| S[(Quick Suite Space<br/>8,000 rows + provenance)]
-    S --> A[Chat Agent<br/>9 guardrails, 5 modes]
-    Q[Quick Research<br/>2 queries, plans revised 4x each] --> S
-    A -->|guardrail tests| V1{Verification<br/>6/6 passed}
-    Q -->|self-audit + independent audit| V2{Research validation}
-    V1 --> M[Market Analysis]
+flowchart TB
+    K["Kaggle dataset<br/>Hugging Face Hub"] --> S[("Quick Suite Space<br/>8,000 rows")]
+    Q["Quick Research<br/>2 queries"] --> S
+    S --> A["Chat Agent<br/>9 guardrails"]
+    A --> V1{"Guardrail tests<br/>6 of 6 passed"}
+    Q --> V2{"Research audit<br/>self + independent"}
+    V1 --> M["Market Analysis"]
     V2 --> M
-    M --> R[Reliability Evaluation]
-    R --> B[Market Intelligence Brief]
-    B --> X[scripts/verify_figures.py<br/>32/32 reproduced]
+    M --> R["Reliability Evaluation"]
+    R --> B["Intelligence Brief"]
+    B --> X["verify_figures.py<br/>32 of 32 reproduced"]
 ```
 
 **Internal data measures what is being adopted. External research explains why.** The two are kept strictly separate, and every figure in every deliverable is labelled INTERNAL or EXTERNAL.
